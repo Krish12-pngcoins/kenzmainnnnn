@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenz Coffee House | Authentic Yemeni Organic Brews</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --espresso: #1a0f0a;
+            --rich-brown: #2d1b14;
+            --gold: #c5a059;
+            --cream: #fdfbf7;
+            --off-white: #f4efe6;
+            --text-gray: #7a7a7a;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--cream);
+            color: var(--espresso);
+            line-height: 1.6;
+        }
+
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        .section-padding { padding: 6rem 0; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background-color: rgba(253, 251, 247, 0.98);
+            z-index: 1000; padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700; color: var(--espresso); text-decoration: none; }
+        .logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--espresso); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* Hero - No Image */
+        #hero {
+            height: 60vh;
+            background: radial-gradient(circle at center, var(--rich-brown) 0%, var(--espresso) 100%);
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--cream);
+            position: relative; overflow: hidden;
+            border-bottom: 5px solid var(--gold);
+        }
+        
+        .hero-content h1 { font-family: var(--font-heading); font-size: 4rem; color: var(--gold); margin-bottom: 0.5rem; letter-spacing: 2px; }
+        .hero-content p { font-size: 1.2rem; font-family: var(--font-heading); font-style: italic; opacity: 0.9; }
+
+        /* Menu Styling */
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-family: var(--font-heading); font-size: 3rem; color: var(--espresso); }
+        .section-header div { width: 60px; height: 3px; background: var(--gold); margin: 20px auto; }
+
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 4rem; }
+        
+        .category-box h3 { 
+            font-family: var(--font-heading); font-size: 1.8rem; color: var(--gold); 
+            border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 2rem; 
+        }
+
+        .menu-item { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; }
+        .item-name { font-weight: 500; font-size: 0.95rem; color: var(--espresso); padding-right: 15px; }
+        .item-price { font-family: var(--font-heading); font-weight: 700; color: var(--rich-brown); white-space: nowrap; font-size: 0.9rem; }
+
+        /* Reviews */
+        #reviews { background-color: var(--espresso); color: var(--cream); }
+        .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .review-card { border: 1px solid rgba(197, 160, 89, 0.2); padding: 2rem; border-radius: 4px; }
+        .stars { color: var(--gold); margin-bottom: 10px; }
+        .review-author { color: var(--gold); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+
+        /* Location */
+        #location { background-color: var(--off-white); }
+        .loc-content { display: flex; gap: 4rem; flex-wrap: wrap; }
+        .loc-info { flex: 1; min-width: 300px; }
+        .map-placeholder { flex: 1.5; min-width: 300px; height: 400px; background: #ddd; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #888; }
+        .hours-list { list-style: none; margin-top: 1.5rem; }
+        .hours-list li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+
+        footer { background: white; padding: 3rem 0; text-align: center; border-top: 1px solid #eee; font-size: 0.85rem; color: var(--text-gray); }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">KENZ<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#location">Location</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="hero">
+        <div class="hero-content">
+            <h1>Kenz Coffee House</h1>
+            <p>Where Yemeni Organic Brews Meet Cultural Ambiance</p>
+        </div>
+    </header>
+
+    <section id="menu" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Full Menu</h2>
+                <div></div>
+            </div>
+
+            <div class="menu-grid">
+                <div class="category-box">
+                    <h3>Bakery & Sweets</h3>
+                    <div class="menu-item"><span class="item-name">Dubai Chocolate Bar</span><span class="item-price">US$10.00</span></div>
+                    <div class="menu-item"><span class="item-name">Biscoff Milk Cake</span><span class="item-price">US$8.00</span></div>
+                    <div class="menu-item"><span class="item-name">Pistachio Milk Cake</span><span class="item-price">US$8.00</span></div>
+                    <div class="menu-item"><span class="item-name">Strawberry Milk Cake</span><span class="item-price">US$8.00</span></div>
+                    <div class="menu-item"><span class="item-name">Mocha Chocolate Milk Cake</span><span class="item-price">US$8.00</span></div>
+                    <div class="menu-item"><span class="item-name">Classic Cheesecake</span><span class="item-price">US$8.00</span></div>
+                    <div class="menu-item"><span class="item-name">Pistachio-Chocolate Croissant</span><span class="item-price">US$8.00</span></div>
+                    <div class="menu-item"><span class="item-name">Dubai Chocolate Cheesecake</span><span class="item-price">US$7.50</span></div>
+                    <div class="menu-item"><span class="item-name">Cookie Dough Cheesecake</span><span class="item-price">US$7.50</span></div>
+                    <div class="menu-item"><span class="item-name">Biscouf Cheesecake</span><span class="item-price">US$7.50</span></div>
+                    <div class="menu-item"><span class="item-name">Ice Cream Strawberry Cheesecake</span><span class="item-price">US$7.50</span></div>
+                    <div class="menu-item"><span class="item-name">Chocolate Croissant</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Lemon Cheesecake</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Tiramisu</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Yemeni Honeycomb (Cream Cheese)</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Chocolate Chip Cake</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Biscoff Cheesecake</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Nutella Cheesecake</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Peanut Cheesecake</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Almond Croissants</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Turkish Pistachio Baklava (Large)</span><span class="item-price">US$6.50</span></div>
+                    <div class="menu-item"><span class="item-name">Cheese Pie</span><span class="item-price">US$6.00</span></div>
+                    <div class="menu-item"><span class="item-name">Cinnamon Roll</span><span class="item-price">US$6.00</span></div>
+                    <div class="menu-item"><span class="item-name">Spinach Pie</span><span class="item-price">US$6.00</span></div>
+                    <div class="menu-item"><span class="item-name">Yemeni Sabayah</span><span class="item-price">US$6.00</span></div>
+                    <div class="menu-item"><span class="item-name">Turkish Pistachio Baklava (Small)</span><span class="item-price">US$6.00</span></div>
+                    <div class="menu-item"><span class="item-name">Zaatar Pie</span><span class="item-price">US$6.00</span></div>
+                    <div class="menu-item"><span class="item-name">Meat Pie</span><span class="item-price">US$6.00</span></div>
+                    <div class="menu-item"><span class="item-name">Turkish Milky Pistachio Baklava</span><span class="item-price">US$6.00</span></div>
+                    <div class="menu-item"><span class="item-name">Date Croissant</span><span class="item-price">US$6.00</span></div>
+                    <div class="menu-item"><span class="item-name">Egg-Cheese Sandwich</span><span class="item-price">US$6.00</span></div>
+                    <div class="menu-item"><span class="item-name">Turkish Hazelnut Baklava</span><span class="item-price">US$6.00</span></div>
+                    <div class="menu-item"><span class="item-name">Apple Croissant</span><span class="item-price">US$6.00</span></div>
+                    <div class="menu-item"><span class="item-name">Basbosa</span><span class="item-price">US$5.50</span></div>
+                </div>
+
+                <div class="category-box">
+                    <h3>Yemeni Style Coffee & Tea</h3>
+                    <div class="menu-item"><span class="item-name">Sana'ani</span><span class="item-price">US$5.00</span></div>
+                    <div class="menu-item"><span class="item-name">Jubani</span><span class="item-price">US$5.00</span></div>
+                    <div class="menu-item"><span class="item-name">Qisher</span><span class="item-price">US$5.00</span></div>
+                    <div class="menu-item"><span class="item-name">Mofawar</span><span class="item-price">US$5.00</span></div>
+                    <div class="menu-item"><span class="item-name">Adeni Chai</span><span class="item-price">US$5.00</span></div>
+                    <div class="menu-item"><span class="item-name">Yemeni Black Tea</span><span class="item-price">US$5.00</span></div>
+                    <div class="menu-item"><span class="item-name">Arabic Light Roast</span><span class="item-price">US$5.00</span></div>
+                    <div class="menu-item"><span class="item-name">Turkish Coffee</span><span class="item-price">US$5.00</span></div>
+
+                    <h3 style="margin-top: 3rem;">Espresso Bar</h3>
+                    <div class="menu-item"><span class="item-name">Kenz Latte</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Caramel Macchiato</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Latte</span><span class="item-price">US$6.50</span></div>
+                    <div class="menu-item"><span class="item-name">Matcha</span><span class="item-price">US$6.50</span></div>
+                    <div class="menu-item"><span class="item-name">Mocha</span><span class="item-price">US$6.00</span></div>
+                    <div class="menu-item"><span class="item-name">Cortado</span><span class="item-price">US$6.00</span></div>
+                    <div class="menu-item"><span class="item-name">Espresso</span><span class="item-price">US$5.00</span></div>
+                    <div class="menu-item"><span class="item-name">Hot Chocolate</span><span class="item-price">US$4.50</span></div>
+                </div>
+
+                <div class="category-box">
+                    <h3>Refreshers & Mojitos</h3>
+                    <div class="menu-item"><span class="item-name">Strawberry Refresher</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Strawberry Mojito</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Wildberry Mojito</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Wildberry Refresher</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Mango Mojito</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Peach Mojito</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Peach Refresher</span><span class="item-price">US$7.00</span></div>
+                    <div class="menu-item"><span class="item-name">Mango Refresher</span><span class="item-price">US$7.00</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: var(--gold);">What Our Guests Say</h2>
+            </div>
+            <div class="review-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The Spanish coffee is totally different—reminds me of Latin American style. The tiramisu milk cake is a 10/10."</p>
+                    <div class="review-author">— Safe Counsel</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Abbas made a rich cup with a perfect balance of frothy milk and strong tasting coffee. Real hospitality."</p>
+                    <div class="review-author">— Hassan Ali</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Love the crisp yet cozy interior design. Khalid provided exceptional service. Best coffee in Canton."</p>
+                    <div class="review-author">— Alex "Al"</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="location" class="section-padding">
+        <div class="container">
+            <div class="loc-content">
+                <div class="loc-info">
+                    <h2 style="font-family: var(--font-heading); font-size: 2.5rem; margin-bottom: 1rem;">Visit Us</h2>
+                    <p>42456 Cherry Hill Rd<br>Canton, MI 48187</p>
+                    <p style="margin-top: 1rem; font-weight: 600;">(734) 892-2597</p>
+                    
+                    <ul class="hours-list">
+                        <li><span>Mon - Thu</span> <span>8:00 AM - 11:00 PM</span></li>
+                        <li><span>Fri - Sat</span> <span>8:00 AM - 12:00 AM</span></li>
+                        <li><span>Sunday</span> <span>8:30 AM - 11:30 PM</span></li>
+                    </ul>
+                </div>
+                <div class="map-placeholder">
+                    <p>Google Maps Location View</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">KENZ</div>
+            <p class="footer-info">© 2026 Kenz Coffee House. All prices include tax. Organic Yemeni Imports.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
